@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ajtazer",
+  "description": "Plugins by Anuj Rawat (@ajtazer)",
+  "owner": {
+    "name": "Anuj Rawat",
+    "email": "ajcoolx619@gmail.com",
+    "url": "https://github.com/ajtazer"
+  },
+  "plugins": [
+    {
+      "name": "god-assist",
+      "source": "./",
+      "description": "A thinking layer for Claude Code. Chat to shape the next idea into a planned prompt, then say \"next\" for a short Did/Now status plus a paste-ready prompt.",
+      "category": "productivity",
+      "homepage": "https://github.com/ajtazer/god-assist"
+    }
+  ]
+}

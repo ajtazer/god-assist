@@ -5,8 +5,26 @@ and gives you a short **Did / Now** plus the paste.
 
 ## Install
 
+### Claude Code
+
+```text
+/plugin marketplace add ajtazer/god-assist
+/plugin install god-assist@ajtazer
+```
+
+### Cursor
+
 Copy/paste into your coding agent:
 
 ```text
 Install the god-assist skill from https://github.com/ajtazer/god-assist, refer to the repo's AGENTS.md for instructions.
 ```
+
+## Use
+
+Say **god assist** to turn it on. Chat normally while you shape the idea.
+Say **next** when Claude Code is idle and you want the paste.
+Say **stop god assist** to turn it off.
+
+> Note: `next` currently reads Cursor's terminal dumps, so the terminal-reading
+> step works in Cursor today. Everything else works anywhere.
