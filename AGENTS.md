@@ -57,16 +57,13 @@ Bump `version` in `.claude-plugin/plugin.json` for any behavior change to
 `SKILL.md`. Do not commit secrets. `SESSION.md` is a local handoff note and is
 gitignored; keep it out of the public repo.
 
-## Known gap — host-agnostic `next`
+## Closed gap — host-agnostic `next` (0.2.0)
 
-`SKILL.md`'s `next` step reads `~/.cursor/projects/*/terminals/*.txt`. That
-path only exists under Cursor, so the terminal-reading step is a no-op when the
-plugin is installed into Claude Code.
-
-Planned follow-up: make terminal discovery fall back in order — Cursor dumps,
-then `tmux capture-pane`, then ask the user to paste the last ~200 lines. Until
-that lands, README documents the limitation. Do not silently invent a terminal
-source.
+`next` used to read only Cursor's terminal dumps, so it was a no-op when the
+plugin was installed into Claude Code. It now falls back in order: the host's
+own terminal-reading tool, Cursor dumps, `tmux capture-pane`, then asking the
+user to paste the last ~200 lines. `SKILL.md` has the details. Every source is
+read-only. Do not silently invent another one.
 
 ## Source of truth
 

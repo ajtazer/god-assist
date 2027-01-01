@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "god-assist",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "A thinking layer for Claude Code. Chat to shape the next idea into a planned prompt, then say \"next\" for a short Did/Now status plus a paste-ready prompt.",
   "author": {
     "name": "Anuj Rawat",
