@@ -41,9 +41,23 @@ You are not a status bot in this mode. You are the planning partner.
 
 ### `next` (only turn that reads the terminal)
 
-1. Read `~/.cursor/projects/*/terminals/*.txt` metadata. Pick the file whose
-   `active_command` is `claude` (or the one the user @-mentioned). If several,
+1. Find the terminal running `claude`, or use the one the user @-mentioned.
+   Try these in order and stop at the first that has it. If several match,
    prefer the one whose cwd matches the feature work.
+   1. **Host tool.** Any tool your host gives you for reading terminals, such
+      as `read_terminal` in the Claude Code desktop app.
+   2. **Cursor.** The `~/.cursor/projects/*/terminals/*.txt` file whose
+      `active_command` is `claude`. These files outlive Cursor, so skip one
+      whose `pid` is dead.
+   3. **tmux.** List the panes, skip your own (`$TMUX_PANE`), then capture the
+      one running `claude`:
+      ```
+      tmux list-panes -a -F '#{pane_id} #{pane_current_command} #{pane_current_path}'
+      tmux capture-pane -p -t <pane_id> -S -200
+      ```
+   4. **Ask.** If none of those has it, ask the user to paste the last ~200
+      lines and end the turn there. No Did/Now from memory. Their paste
+      continues this `next`.
 2. Read the tail (last ~200 lines). Classify the state from Claude Code's
    **last prose**, not from your memory of this chat.
 3. Merge three things into one paste: live CC state, the plan shaped in this
@@ -52,7 +66,9 @@ You are not a status bot in this mode. You are the planning partner.
    `… is reviewing`, `Waiting on @…`) → wait. No paste block.
 5. If idle → one fenced paste (or human steps if the next action is not CC).
 
-Never write to `/dev/pts/*`. Never TIOCSTI. The user pastes and hits Enter.
+Only read. Never write to `/dev/pts/*`. Never TIOCSTI. Never `tmux send-keys`,
+and never a host tool that types into a terminal. The user pastes and hits
+Enter.
 
 ## Output on `next`
 
@@ -71,7 +87,7 @@ or nothing after those two lines (wait).
 - **Now** = what happens next (paste this, wait, or a human check).
 
 No ADHD shell. No "CC last said" list. No "this paste does" list. No
-preamble. No recap of this Cursor chat.
+preamble. No recap of this chat.
 
 End with: `Say **next** when Claude Code is idle again.`
 
@@ -175,8 +191,7 @@ relitigate a ruling already accepted this feature.
 
 ## Out of scope
 
-- Implementing, committing, pushing, merging, or deploying from this Cursor
-  chat.
+- Implementing, committing, pushing, merging, or deploying from this chat.
 - Driving the Claude Code TUI.
 - Reading the terminal on any turn other than `next`.
 - Starting the next packet of work because the current one committed.

@@ -26,5 +26,5 @@ Say **god assist** to turn it on. Chat normally while you shape the idea.
 Say **next** when Claude Code is idle and you want the paste.
 Say **stop god assist** to turn it off.
 
-> Note: `next` currently reads Cursor's terminal dumps, so the terminal-reading
-> step works in Cursor today. Everything else works anywhere.
+> Note: `next` finds Claude Code's terminal in the Claude Code desktop app,
+> Cursor, or tmux. Anywhere else, it asks you to paste the last ~200 lines.
